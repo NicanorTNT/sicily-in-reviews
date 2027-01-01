@@ -25,7 +25,7 @@ def test_pagina_pubblicata_aggiornata(reali):
 
 def test_pagina_senza_risorse_esterne(reali):
     pagina = dashboard.crea(reali)
-    assert not re.search(r'(?:src|href)=|@import|url\(|fetch\(', pagina)
+    assert not re.search(r'(?:src|href)=(?!"data:image/svg\+xml,)|@import|url\(|fetch\(', pagina)
     assert "Dati inventati" not in pagina
 
 
