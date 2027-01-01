@@ -1,0 +1,174 @@
+:root {
+  color-scheme: light dark;
+  --mare: light-dark(#dbe8ec, #14262e);
+  --terra: light-dark(#f7faf3, #26393c);
+  --lontana: light-dark(#e9efe8, #1c2f35);
+  --costa: light-dark(#8fa9ac, #547075);
+  --foglio: light-dark(#ffffff, #10191d);
+  --testo: light-dark(#14262b, #e8eff0);
+  --secondo: light-dark(#4a5f64, #a9bcc0);
+  --filo: light-dark(#cfdadb, #2e4147);
+  --rotta: light-dark(#c8321c, #ff8265);
+  --cartello: light-dark(#0a4c9c, #0d56ae);
+  --italiano: light-dark(#1c62b8, #5f9fea);
+  --straniere: light-dark(#b45309, #d9822f);
+  font: 1.0625rem/1.55 "Gill Sans", "Gill Sans MT", Candara, Optima, Calibri, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--foglio); color: var(--testo); }
+h1, h2, p, figure, fieldset { margin: 0; }
+h1, h2 { font-weight: 600; line-height: 1.12; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--rotta); outline-offset: 2px; }
+.avviso { padding: .7rem 1.5rem; background: #ffd24a; color: #201a00; }
+
+/* La carta occupa la prima schermata: titolo, scelte e cartello stanno sul mare. */
+.testata, .atlante { background: var(--mare); padding-inline: max(1.5rem, calc((100% - 84rem) / 2)); }
+.testata { padding-block: 1.75rem .5rem; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+.apertura { max-width: 62ch; margin-top: .6rem; font-size: 1.2rem; line-height: 1.45; }
+.atlante {
+  display: grid; grid-template-columns: minmax(0, 1fr) 21rem; column-gap: 2rem; padding-bottom: 2rem;
+  grid-template-areas: "scelte scelte" "tavola lato" "legenda legenda";
+}
+.scelte { grid-area: scelte; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: .75rem; }
+.scelte p { display: flex; flex-wrap: wrap; gap: .4rem .6rem; }
+.scelte output { align-self: center; color: var(--secondo); }
+select {
+  font: inherit; color: inherit; background: var(--foglio); border: 1px solid var(--costa); border-radius: 4px;
+  min-height: 2.5rem; padding: .2rem .5rem; max-width: 100%;
+}
+.tavola { grid-area: tavola; position: relative; }
+#carta { display: block; width: 100%; height: auto; overflow: visible; }
+.terra { fill: var(--terra); stroke: var(--costa); stroke-width: 1.4; stroke-linejoin: round; }
+.lontana { fill: var(--lontana); }
+.riquadro { fill: none; stroke: var(--costa); stroke-dasharray: 5 4; }
+.tratta { fill: none; stroke: var(--rotta); stroke-linecap: round; }
+.tratta:hover { stroke-opacity: 1; }
+.punto { fill: var(--testo); stroke: var(--terra); stroke-width: 2; pointer-events: none; }
+.punto.scelto { fill: var(--cartello); stroke: #fff; stroke-width: 3; }
+.punto.spento { fill: var(--costa); }
+.bersaglio { fill: transparent; cursor: pointer; }
+.nome { fill: var(--testo); stroke: var(--terra); paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+.nome.scelto { font-weight: 700; }
+.nome.spento { fill: var(--secondo); }
+.nota {
+  position: absolute; pointer-events: none; background: var(--testo); color: var(--foglio); padding: .25rem .6rem;
+  border-radius: 4px; font-size: .95rem; white-space: nowrap;
+}
+
+/* Il cartello stradale */
+.lato { grid-area: lato; align-self: start; }
+.cartello {
+  background: var(--cartello); color: #fff; border-radius: 12px; padding: 1.1rem 1.25rem 1rem;
+  box-shadow: inset 0 0 0 4px var(--cartello), inset 0 0 0 7px #fff;
+}
+.cartello h2 { font-size: 1.65rem; padding-inline: .25rem; }
+.cartello p { margin: .35rem 0 .6rem; padding-inline: .25rem; line-height: 1.35; }
+.cartello table { width: 100%; border-collapse: collapse; }
+.cartello tr { border-top: 1px solid rgb(255 255 255 / .35); }
+.cartello th { text-align: left; font-weight: 400; display: flex; align-items: center; gap: .55rem; }
+.cartello td { text-align: right; font-size: 1.2rem; font-weight: 600; padding-right: .25rem; }
+.cartello button {
+  flex: 1; font: inherit; font-size: 1.1rem; line-height: 1.2; color: inherit; background: none; border: 0; text-align: left;
+  min-height: 2.6rem; padding: .2rem .25rem; cursor: pointer;
+}
+.cartello button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.cartello :focus-visible { outline-color: #fff; outline-offset: -3px; }
+.cartello h2:focus-visible { outline: none; }
+.freccia { width: 1.35rem; flex: none; }
+.freccia path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.piccolo { color: var(--secondo); font-size: .975rem; line-height: 1.45; }
+.lato .piccolo { margin-top: .6rem; }
+.testuale { font: inherit; color: var(--testo); background: none; border: 0; padding: .4rem 0; text-decoration: underline; cursor: pointer; }
+.legenda { grid-area: legenda; display: grid; gap: .6rem; margin-top: 1rem; }
+.legenda p { max-width: 90ch; }
+details > summary { cursor: pointer; padding-block: .4rem; width: fit-content; }
+#coppie .scorri { max-height: 22rem; overflow: auto; width: fit-content; max-width: 100%; background: var(--foglio); padding: 0 1rem; }
+
+/* Le sezioni sotto la carta */
+main > .fascia, footer { max-width: 87rem; margin-inline: auto; padding: 3.5rem 1.5rem 0; }
+.fascia { display: grid; grid-template-columns: minmax(16rem, 25rem) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: start; }
+.fascia h2, footer h2 { font-size: 1.7rem; }
+.spiegazione { display: grid; gap: .8rem; }
+.itinerari { list-style: none; margin: 0; padding: 0; }
+.itinerari > li { display: flex; align-items: center; gap: 1.25rem; padding-block: .8rem; border-bottom: 1px solid var(--filo); }
+.strada { flex: 1; display: flex; list-style: none; margin: 0; padding: 0; }
+.strada li { flex: 1; position: relative; padding: 1.35rem .5rem 0 0; line-height: 1.25; }
+.strada li::before {
+  content: ""; position: absolute; top: .075rem; left: 0; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--foglio);
+  border: 3px solid var(--rotta); z-index: 1;
+}
+.strada li:not(:last-child)::after { content: ""; position: absolute; top: calc(.6rem - 2px); left: .4rem; right: -.4rem; height: 4px; background: var(--rotta); }
+.strada li.scelta { font-weight: 700; }
+.strada li.scelta::before { background: var(--cartello); border-color: var(--cartello); }
+.quanti { flex: none; width: 5rem; text-align: right; }
+figcaption { margin-bottom: .5rem; color: var(--secondo); }
+#andamento { display: block; width: 100%; height: auto; }
+#andamento text { fill: var(--secondo); font-size: 15px; }
+#andamento .serie { fill: var(--testo); font-size: 17px; }
+.griglia, .guida { stroke: var(--filo); }
+.asse, .guida { stroke: var(--costa); }
+.linea { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.linea.italiano { stroke: var(--italiano); }
+.linea.straniere { stroke: var(--straniere); }
+.nodo { stroke: var(--foglio); stroke-width: 2; }
+.nodo.italiano { fill: var(--italiano); }
+.nodo.straniere { fill: var(--straniere); }
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+legend { padding: 0; }
+fieldset label { display: flex; align-items: center; gap: .4rem; min-height: 2.5rem; cursor: pointer; }
+input[type=radio] { width: 1.15rem; height: 1.15rem; accent-color: var(--cartello); margin: 0; }
+.scorri { overflow-x: auto; }
+table { border-collapse: collapse; }
+.dati { width: 100%; }
+.dati th, .dati td { padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--filo); text-align: right; font-weight: 400; }
+.dati th:first-child { text-align: left; }
+.dati thead th { color: var(--secondo); vertical-align: bottom; }
+.dati .forte { font-weight: 700; }
+.dati .barra { text-align: left; padding-left: 1rem; min-width: 8.5rem; white-space: nowrap; }
+.dati thead th:nth-child(3), .dati thead th:nth-child(4) { text-align: left; padding-left: 1rem; }
+#tabella-coppie thead th { position: sticky; top: 0; background: var(--foglio); text-align: left; }
+#tabella-coppie thead th + th { text-align: right; }
+.barra i { display: inline-block; height: .75rem; background: var(--italiano); border-radius: 0 3px 3px 0; margin-right: .4rem; }
+.calendario { width: 100%; border-collapse: separate; border-spacing: 2px; line-height: 1.2; }
+.calendario th { font-weight: 400; text-align: left; padding: 0 .5rem 0 0; white-space: nowrap; }
+.calendario thead th { color: var(--secondo); }
+.calendario thead th + th { text-align: center; padding: 0; }
+.calendario td { text-align: center; height: 1.6rem; min-width: 1.6rem; font-size: .95rem; }
+.p0 { background: light-dark(#eef4f7, #18262c); }
+.p1 { background: light-dark(#d3e3f1, #1d3a55); }
+.p2 { background: light-dark(#adcbe8, #23507f); }
+.p3 { background: light-dark(#86b3df, #7db0e6); color: #0a1c2c; }
+.p4 { background: light-dark(#2f74bd, #98c3f0); color: light-dark(#fff, #0a1c2c); }
+.p5 { background: light-dark(#17589f, #b7d6f6); color: light-dark(#fff, #0a1c2c); }
+.p6 { background: light-dark(#0a3a78, #dcecfb); color: light-dark(#fff, #0a1c2c); }
+footer { padding-bottom: 4rem; }
+footer p { max-width: 78ch; margin-top: .7rem; }
+
+@media (max-width: 62rem) {
+  .atlante { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scelte" "tavola" "lato" "legenda"; row-gap: 1rem; }
+  .fascia { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .testata, .atlante { padding-inline: 1rem; }
+  .testata { padding-block: 1.25rem .25rem; }
+  .apertura { font-size: 1.1rem; }
+  main > .fascia, footer { padding-inline: 1rem; }
+  .scelte label { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; }
+  .scelte p { width: 100%; }
+  .scelte select { width: 11.5rem; }
+  .itinerari > li { align-items: flex-end; gap: .5rem; }
+  .strada { flex-direction: column; }
+  .strada li { padding: 0 0 .5rem 1.5rem; }
+  .strada li:last-child { padding-bottom: 0; }
+  .strada li:not(:last-child)::after { top: .5rem; bottom: -.5rem; left: calc(.525rem - 2px); right: auto; width: 4px; height: auto; }
+  #andamento text { font-size: 24px; }
+  #andamento .serie { font-size: 24px; }
+  #andamento .alterno { display: none; }
+  .calendario { font-size: .9rem; border-spacing: 1px; table-layout: fixed; }
+  .calendario th { white-space: normal; }
+  .calendario thead th:first-child { width: 6.2rem; }
+  .calendario thead th + th { font-size: .72rem; }
+  .calendario td { font-size: .8rem; min-width: 0; height: 2.1rem; }
+}

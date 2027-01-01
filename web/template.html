@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi fa il giro della Sicilia?</title>
+<meta name="description" content="Una carta dei percorsi tra le zone della Sicilia, ricavata dalle recensioni degli hotel.">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+__AVVISO__
+<header class="testata">
+  <h1>Chi fa il giro della Sicilia?</h1>
+  <p class="apertura">__APERTURA__</p>
+</header>
+
+<main>
+<section class="atlante" aria-label="Carta dei percorsi">
+  <form class="scelte" onsubmit="return false">
+    <p>
+      <label>Chi scrive in <select id="lingua">
+        <option value="tutte">tutte le lingue</option>
+        <option value="italiano">italiano</option>
+        <option value="straniere">altre lingue</option>
+        <option value="inglese">inglese</option>
+        <option value="francese">francese</option>
+        <option value="tedesco">tedesco</option>
+        <option value="spagnolo">spagnolo</option>
+      </select></label>
+      <label>negli anni <select id="periodo">
+        <option>2012-2023</option><option>2012-2016</option><option>2017-2019</option><option>2020-2021</option><option>2022-2023</option>
+      </select></label>
+      <label>e dorme in zona <select id="zona"><option value="-1">qualsiasi</option></select></label>
+    </p>
+    <output id="riassunto" for="lingua periodo"></output>
+  </form>
+
+  <div class="tavola" id="tavola">
+    <svg id="carta" viewBox="0 0 1000 690" role="img" aria-label="Carta della Sicilia con le tratte tra le zone. Gli stessi numeri sono nel cartello e nella tabella delle coppie."></svg>
+    <div id="nota" class="nota" hidden></div>
+  </div>
+
+  <div class="lato">
+    <div class="cartello" aria-live="polite">
+      <h2 id="localita" tabindex="-1">Sicilia</h2>
+      <p id="spiega"></p>
+      <table><tbody id="righe"></tbody></table>
+    </div>
+    <p class="piccolo"><span id="base"></span> <button type="button" id="indietro" class="testuale" hidden>Torna a tutta l'isola</button></p>
+  </div>
+
+  <div class="legenda">
+    <p><span id="mostrate"></span> Le linee uniscono le zone, non seguono le strade. Lampedusa, nel riquadro, è più a sud. Tocca un punto della carta per partire da lì.</p>
+    <p>__COPPIE__</p>
+    <details id="coppie">
+      <summary>Tutte le coppie in tabella</summary>
+      <div class="scorri" tabindex="0" role="region" aria-label="Tabella delle coppie">
+        <table id="tabella-coppie" class="dati"><thead><tr><th scope="col">Zone</th><th scope="col">Giri</th></tr></thead><tbody></tbody></table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="fascia">
+  <div class="spiegazione">
+    <h2>I giri più lunghi</h2>
+    <p>__LUNGHI__</p>
+    <p class="piccolo">Le combinazioni di tre o più zone più frequenti, con le scelte fatte sopra la carta. Di ogni soggiorno si conosce solo il mese: l'ordine delle tappe è quello geografico, non quello del viaggio.</p>
+  </div>
+  <div>
+    <ul id="itinerari" class="itinerari"></ul>
+    <p id="nessuno" hidden>Nessuna combinazione di tre zone è abbastanza frequente. Prova ad allargare gli anni o la lingua.</p>
+  </div>
+</section>
+
+<section class="fascia">
+  <div class="spiegazione">
+    <h2>Si gira sempre meno?</h2>
+    <p>__CALO__</p>
+  </div>
+  <figure>
+    <figcaption id="leggi-anno">Viaggi che toccano almeno due zone, in percentuale</figcaption>
+    <svg id="andamento" viewBox="0 0 720 300" role="img" aria-label="Quota di giri per anno, in italiano e in altre lingue. I valori per periodo sono nel testo."></svg>
+  </figure>
+</section>
+
+<section class="fascia">
+  <div class="spiegazione">
+    <h2>Due calendari diversi</h2>
+    <p>__STAGIONI__</p>
+    <fieldset>
+      <legend>Soggiorni raccontati</legend>
+      <label><input type="radio" name="calendario" value="0" checked> in italiano</label>
+      <label><input type="radio" name="calendario" value="1"> in altre lingue</label>
+    </fieldset>
+    <p class="piccolo">I numeri dicono quanti soggiorni su 100 cadono in quel mese. In alto le zone più legate a luglio e agosto.</p>
+  </div>
+  <div class="scorri" tabindex="0" role="region" aria-label="Calendario delle zone">
+    <table id="calendario" class="calendario">
+      <thead><tr><th scope="col">Zona</th><th scope="col">gen</th><th scope="col">feb</th><th scope="col">mar</th><th scope="col">apr</th><th scope="col">mag</th><th scope="col">giu</th><th scope="col">lug</th><th scope="col">ago</th><th scope="col">set</th><th scope="col">ott</th><th scope="col">nov</th><th scope="col">dic</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fascia">
+  <div class="spiegazione">
+    <h2>Dove ci si trova meglio</h2>
+    <p>__OSPITI__</p>
+    <p class="piccolo">Il tipo è ricavato dal nome della struttura: quando il nome non lo dice, resta non riconosciuto.</p>
+  </div>
+  <div class="scorri" tabindex="0" role="region" aria-label="Voti per tipo di struttura">
+    <table id="ospitalita" class="dati">
+      <thead><tr><th scope="col">Struttura</th><th scope="col">Voto medio</th><th scope="col">Voto 5</th><th scope="col">Voto 1 o 2</th><th scope="col">Strutture</th><th scope="col">Recensioni</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Come è stato calcolato</h2>
+  <p>I numeri vengono da __RECENSIONI__ recensioni di __HOTEL__ strutture siciliane su TripAdvisor, per soggiorni dal 2012 al 2023. Un viaggio comprende gli hotel recensiti dalla stessa persona nello stesso mese o nel mese dopo. È un giro se tocca almeno due delle 27 zone in cui ho diviso l'isola.</p>
+  <p>Chi non recensisce non si vede, e chi recensisce un solo hotel del suo viaggio sembra fermo: le quote di giri sono quindi stime per difetto. Per brevità chiamo italiani quelli che scrivono in italiano e stranieri gli altri, ma la lingua non è la nazionalità.</p>
+  <p>La pagina contiene solo totali. Non ci sono recensioni, nomi di utenti o di hotel, e i numeri sotto 10 non sono riportati. Il progetto non ha legami con TripAdvisor.</p>
+</footer>
+<script type="application/json" id="dati">__DATI__</script>
+<script>
+__JS__
+</script>
+</body>
+</html>
